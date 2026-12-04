@@ -1,0 +1,21 @@
+{
+  "name": "hum-arranger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test tests/*.test.js",
+    "predev": "node scripts/assets.mjs",
+    "prebuild": "node scripts/assets.mjs"
+  },
+  "dependencies": {
+    "@spotify/basic-pitch": "1.0.1",
+    "@tensorflow/tfjs": "^3.21.0",
+    "@tensorflow/tfjs-backend-wasm": "^3.21.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

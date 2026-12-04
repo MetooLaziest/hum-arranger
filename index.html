@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta
+      name="description"
+      content="唱一段，听旋律，切换三种伴奏。Basic Pitch 在浏览器本地识别，免费导出 WAV。"
+    />
+    <link rel="icon" href="./icon.png" />
+    <title>哼调 · 清唱编曲台</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <i class="mark" aria-hidden="true"><b></b><b></b><b></b><b></b></i>哼调
+        <span>Hum Arranger</span>
+      </div>
+      <a href="https://github.com/MetooLaziest/hum-arranger">项目源码 ↗</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>给你的清唱配个伴奏<span>。</span></h1>
+        <p>用手机唱一段，听听旋律，再挑一种你喜欢的编曲。</p>
+      </div>
+      <div class="desk">
+        <section class="recorder" aria-label="录音与音轨">
+          <div class="deck-top">
+            <h2>录音台</h2>
+            <span class="lamp" id="lamp">待录音</span>
+          </div>
+          <div class="display">
+            <div class="readout">
+              <span id="source">尚无音频</span><time id="clock">00:00</time>
+            </div>
+            <canvas
+              id="scope"
+              width="800"
+              height="120"
+              aria-label="音频波形"
+            ></canvas>
+            <div class="ruler" aria-hidden="true"></div>
+          </div>
+          <div class="transport">
+            <button class="record" id="record">
+              <i aria-hidden="true"></i><span>开始录音</span></button
+            ><button class="upload" id="upload">选择音频</button
+            ><input
+              id="file"
+              type="file"
+              accept="audio/*,.m4a,.webm,.wav,.mp3,.aac,.ogg,.flac"
+              hidden
+            />
+          </div>
+          <div class="deck-foot">
+            <span>单段最长 60 秒</span
+            ><button id="example" class="plain">试用合成示例 ↗</button>
+          </div>
+        </section>
+        <section class="listen" aria-label="旋律与编曲">
+          <div class="listen-head">
+            <h2>试听与编曲</h2>
+            <span class="model">Basic Pitch</span>
+          </div>
+          <p id="notice" role="status" aria-live="polite">
+            录音、选文件，或用示例开始。声音只在本机处理。
+          </p>
+          <progress
+            id="progress"
+            max="100"
+            value="0"
+            hidden
+            aria-label="识别进度"
+          ></progress>
+          <div class="modes" id="modes">
+            <button data-mode="melody" disabled aria-pressed="true">
+              识别旋律</button
+            ><button data-mode="original" disabled aria-pressed="false">
+              原始人声
+            </button>
+          </div>
+          <h3>伴奏版本</h3>
+          <div class="versions" id="versions">
+            <button data-mode="piano" disabled aria-pressed="false">
+              <i class="icon keys" aria-hidden="true">▥</i><b>暖钢琴</b
+              ><small>舒展和弦</small>
+            </button>
+            <button data-mode="pluck" disabled aria-pressed="false">
+              <i class="icon strings" aria-hidden="true">≋</i><b>木拨弦</b
+              ><small>流动分解</small>
+            </button>
+            <button data-mode="band" disabled aria-pressed="false">
+              <i class="icon drums" aria-hidden="true">◉</i><b>轻乐队</b
+              ><small>贝斯与鼓</small>
+            </button>
+          </div>
+          <div class="player">
+            <button id="play" disabled aria-label="播放">▶</button>
+            <div>
+              <label for="seek" id="track">等待音轨</label
+              ><input
+                type="range"
+                min="0"
+                max="1"
+                value="0"
+                step="0.01"
+                id="seek"
+                disabled
+              />
+            </div>
+            <span id="position">0:00</span>
+          </div>
+          <div class="export">
+            <label for="format" class="sr">导出内容</label
+            ><select id="format" disabled>
+              <option value="mix">原唱 + 伴奏</option>
+              <option value="backing">仅伴奏</option></select
+            ><button id="save" disabled>导出 WAV ↓</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
